@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ARMY Brasil Events - O maior hub de eventos para o BTS no Brasil! Shows, fan meetings, parties e tudo para a ARMY 💜">
+    <title>ARMY BRASIL EVENTS • BTS Shows &amp; Fandom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --purple-army: #8B00FF;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(45deg, #4B0082, #000000);
+        }
+        
+        .bts-gradient {
+            background: linear-gradient(90deg, #8B00FF, #FF00AA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #8B00FF;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .event-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(139 0 255 / 0.3);
+        }
+        
+        .purple-button {
+            background: linear-gradient(90deg, #8B00FF, #FF00AA);
+        }
+        
+        .purple-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(139 0 255);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white font-sans">
+    <!-- HEADER / NAV -->
+    <nav class="bg-black/90 backdrop-blur-md border-b border-purple-500/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-2xl flex items-center justify-center text-3xl shadow-inner">
+                    💜
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tighter bts-gradient">ARMY BRASIL</h1>
+                    <p class="text-xs -mt-1 text-purple-300 tracking-[2px]">EVENTS • BTS</p>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#eventos" class="nav-link">EVENTOS</a>
+                <a href="#shows" class="nav-link">SHOWS BTS</a>
+                <a href="#fandom" class="nav-link">FANDOM ARMY</a>
+                <a href="#galeria" class="nav-link">GALERIA</a>
+                <a href="#comunidade" class="nav-link">COMUNIDADE</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- Botão de login (fake) -->
+                <button onclick="alert('🔐 Bem-vinda à ARMY Brasil! Login com @btsarmybrasil em breve 💜')"
+                        class="px-5 py-2 text-sm font-medium border border-purple-400 hover:bg-purple-400 hover:text-black rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-user"></i>
+                    ENTRAR NA ARMY
+                </button>
+                
+                <!-- Mobile menu -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-black border-t border-purple-500/30 px-6 py-6">
+            <div class="flex flex-col gap-6 text-center text-lg">
+                <a href="#eventos" onclick="toggleMobileMenu()" class="py-2">Próximos Eventos</a>
+                <a href="#shows" onclick="toggleMobileMenu()" class="py-2">Shows da BTS</a>
+                <a href="#fandom" onclick="toggleMobileMenu()" class="py-2">Fandom ARMY Brasil</a>
+                <a href="#galeria" onclick="toggleMobileMenu()" class="py-2">Galeria 💜</a>
+                <a href="#comunidade" onclick="toggleMobileMenu()" class="py-2">Comunidade</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg pt-20 pb-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-medium px-6 py-2 rounded-3xl border border-white/20">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-pink-500"></span>
+                    </span>
+                    PRÓXIMO SHOW NO BRASIL CONFIRMADO!
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter">
+                    VIVA O <span class="bts-gradient">BTS</span><br>
+                    COM A <span class="bts-gradient">ARMY BRASIL</span>
+                </h1>
+                
+                <p class="text-2xl text-purple-200 max-w-md">
+                    O site oficial de eventos da maior fandom do Brasil. Shows, fan meetings, parties e tudo que a ARMY merece! 💜
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="verEventos()" 
+                            class="purple-button text-white px-10 py-5 rounded-3xl text-lg font-semibold flex items-center gap-3 text-center">
+                        <i class="fa-solid fa-ticket"></i>
+                        VER TODOS OS EVENTOS
+                    </button>
+                    
+                    <button onclick="inscreverNewsletter()" 
+                            class="border-2 border-white hover:bg-white hover:text-black px-8 py-5 rounded-3xl text-lg font-semibold flex items-center gap-3">
+                        <i class="fa-solid fa-bell"></i>
+                        RECEBER ALERTA DE INGRESSOS
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 bg-purple-400 rounded-2xl flex items-center justify-center text-xs border-2 border-black">🇧🇷</div>
+                        <div class="w-8 h-8 bg-pink-400 rounded-2xl flex items-center justify-center text-xs border-2 border-black">💜</div>
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-400 rounded-2xl flex items-center justify-center text-xs border-2 border-black">BTS</div>
+                    </div>
+                    <p class="text-purple-200">
+                        <strong class="text-white">+87.450</strong> ARMYs brasileiras já confirmadas nos eventos
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Imagem hero -->
+            <div class="relative hidden md:block">
+                <div class="absolute -top-10 -right-10 w-96 h-96 bg-gradient-to-br from-purple-600 to-pink-500 rounded-[4rem] rotate-12 opacity-20 blur-3xl"></div>
+                <img src="https://picsum.photos/id/1015/800/800" 
+                     alt="BTS em show no Brasil - ARMY Brasil"
+                     class="w-full max-w-lg mx-auto rounded-3xl shadow-2xl border-8 border-purple-400/30 relative z-10">
+                <div class="absolute bottom-8 left-8 bg-black/80 text-white text-sm px-5 py-3 rounded-2xl flex items-center gap-3 shadow-xl">
+                    <i class="fa-solid fa-heart-pulse text-pink-400"></i>
+                    <div>
+                        <span class="font-bold">BTS WORLD TOUR 2026</span><br>
+                        <span class="text-purple-300">São Paulo • 12, 13 e 14 de Junho</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-purple-300 text-xs tracking-widest">
+            ROLE PARA VER OS EVENTOS
+            <i class="fa-solid fa-chevron-down animate-bounce mt-2"></i>
+        </div>
+    </header>
+
+    <!-- PRÓXIMOS EVENTOS -->
+    <section id="eventos" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <span class="text-pink-400 text-sm font-bold tracking-widest">💜 AGENDA OFICIAL</span>
+                <h2 class="text-5xl font-bold">Próximos Eventos da ARMY Brasil</h2>
+            </div>
+            <a href="#" onclick="verEventos()" class="text-purple-400 hover:text-white flex items-center gap-2 font-medium">
+                VER TODOS 
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Evento 1 -->
+            <div class="event-card bg-zinc-900 rounded-3xl overflow-hidden border border-purple-500/10">
+                <div class="h-2 bg-gradient-to-r from-purple-600 to-pink-500"></div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-4 py-1 bg-purple-100 text-purple-900 text-xs font-bold rounded-3xl">SHOW BTS</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-3xl font-bold">12 JUN</span>
+                            <span class="text-purple-300 text-sm">2026</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">BTS WORLD TOUR 2026 - SÃO PAULO</h3>
+                    <p class="text-purple-200 mb-6">Allianz Parque • 20h • 3 noites históricas com a ARMY brasileira!</p>
+                    <div class="flex items-center gap-6 text-sm mb-8">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>São Paulo, SP</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-users"></i>
+                            <span>65.000 ARMYs</span>
+                        </div>
+                    </div>
+                    <button onclick="comprarIngresso(1)" 
+                            class="w-full purple-button text-white py-5 rounded-2xl font-semibold text-lg">
+                        GARANTIR INGRESSO 💜
+                    </button>
+                </div>
+            </div>
+
+            <!-- Evento 2 -->
+            <div class="event-card bg-zinc-900 rounded-3xl overflow-hidden border border-purple-500/10">
+                <div class="h-2 bg-gradient-to-r from-pink-500 to-purple-600"></div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-4 py-1 bg-pink-100 text-pink-900 text-xs font-bold rounded-3xl">FAN MEETING</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-3xl font-bold">05 JUL</span>
+                            <span class="text-purple-300 text-sm">2026</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">ARMY BRASIL FAN FESTIVAL 2026</h3>
+                    <p class="text-purple-200 mb-6">Rio de Janeiro • Praia de Copacabana • Shows de covers, photocards e meet &amp; greet</p>
+                    <div class="flex items-center gap-6 text-sm mb-8">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Rio de Janeiro, RJ</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Grátis para ARMYs</span>
+                        </div>
+                    </div>
+                    <button onclick="comprarIngresso(2)" 
+                            class="w-full bg-gradient-to-r from-pink-500 to-purple-600 text-white py-5 rounded-2xl font-semibold text-lg">
+                        PARTICIPAR DO FESTIVAL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Evento 3 -->
+            <div class="event-card bg-zinc-900 rounded-3xl overflow-hidden border border-purple-500/10">
+                <div class="h-2 bg-gradient-to-r from-purple-600 to-violet-500"></div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-4 py-1 bg-violet-100 text-violet-900 text-xs font-bold rounded-3xl">ONLINE</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-3xl font-bold">20 MAI</span>
+                            <span class="text-purple-300 text-sm">2026</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">WATCH PARTY - BTS PERMISSION TO DANCE ON STAGE</h3>
+                    <p class="text-purple-200 mb-6">Transmissão ao vivo com a ARMY Brasil + sorteio de lightsticks</p>
+                    <div class="flex items-center gap-6 text-sm mb-8">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>Online (YouTube + Discord)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-users"></i>
+                            <span>10.000 ARMYs</span>
+                        </div>
+                    </div>
+                    <button onclick="comprarIngresso(3)" 
+                            class="w-full purple-button text-white py-5 rounded-2xl font-semibold text-lg">
+                        ENTRAR NA WATCH PARTY
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOWS BTS -->
+    <section id="shows" class="bg-black py-20 border-t-2 border-b-2 border-purple-500/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-5xl font-bold mb-4">SHOWS DA BANDA COREANA BTS NO BRASIL</h2>
+            <p class="text-center text-purple-300 mb-12 max-w-2xl mx-auto">A ARMY Brasil está pronta para o retorno épico! Aqui estão os shows confirmados e os que estamos lutando para trazer.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-zinc-900 p-8 rounded-3xl flex gap-6">
+                    <div class="text-7xl font-bold text-purple-400 w-20">12</div>
+                    <div class="flex-1">
+                        <h3 class="text-3xl font-bold">12 DE JUNHO • SÃO PAULO</h3>
+                        <p class="text-purple-200">Allianz Parque - BTS World Tour 2026</p>
+                        <div class="mt-8 flex gap-4">
+                            <div class="text-xs uppercase px-5 py-3 bg-purple-900/50 rounded-2xl">Ingressos esgotados em 11 minutos na pré-venda ARMY</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl flex gap-6">
+                    <div class="text-7xl font-bold text-purple-400 w-20">13</div>
+                    <div class="flex-1">
+                        <h3 class="text-3xl font-bold">13 E 14 DE JUNHO • SÃO PAULO</h3>
+                        <p class="text-purple-200">Allianz Parque - 2ª e 3ª noite</p>
+                        <button onclick="alert('🎟️ Você já está na lista de espera ARMY Brasil!')" 
+                                class="mt-8 purple-button px-8 py-4 rounded-2xl font-semibold">Quero ir nas 3 noites!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FANDOM ARMY BRASIL -->
+    <section id="fandom" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7">
+                <span class="text-sm font-bold text-pink-400">💜 A MAIOR FANDOM DO BRASIL</span>
+                <h2 class="text-5xl font-bold leading-none mb-8">Tudo que a ARMY Brasil ama fazer junto</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div class="text-5xl">🎤</div>
+                        <div>
+                            <h4 class="font-semibold text-2xl">Karaokê Army</h4>
+                            <p class="text-purple-200">Encontros mensais em SP, RJ, BH, POA e Recife para cantar Dynamite, Butter e todos os hits!</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="text-5xl">📸</div>
+                        <div>
+                            <h4 class="font-semibold text-2xl">Photocard Trade</h4>
+                            <p class="text-purple-200">Maior grupo de troca do Brasil. Já trocamos +12.000 photocards!</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="text-5xl">🪩</div>
+                        <div>
+                            <h4 class="font-semibold text-2xl">Pre e Pós Show Parties</h4>
+                            <p class="text-purple-200">Oficiais com DJs tocando só BTS + lightstick dance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="md:col-span-5 bg-gradient-to-br from-purple-900/50 to-pink-900/30 p-10 rounded-3xl text-center">
+                <div class="text-8xl mb-6">🇧🇷💜</div>
+                <h3 class="text-4xl font-bold mb-4">Você é ARMY?</h3>
+                <p class="text-xl mb-8">Se inscreva na maior comunidade de fãs de BTS do Brasil e nunca mais perca um evento!</p>
+                <button onclick="inscreverFandom()" 
+                        class="purple-button px-12 py-6 text-2xl rounded-3xl w-full font-bold">
+                    ENTRAR NA ARMY BRASIL AGORA
+                </button>
+                <p class="text-xs mt-6 opacity-70">+ 245.000 membros • Grupo oficial no WhatsApp e Discord</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="bg-black py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12">Momentos que a ARMY Brasil já viveu</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <img src="https://picsum.photos/id/1016/600/600" alt="ARMY no show BTS" class="rounded-3xl hover:scale-105 cursor-pointer">
+                <img src="https://picsum.photos/id/133/600/600" alt="Fan meeting ARMY" class="rounded-3xl hover:scale-105 cursor-pointer">
+                <img src="https://picsum.photos/id/201/600/600" alt="Lightstick wave" class="rounded-3xl hover:scale-105 cursor-pointer">
+                <img src="https://picsum.photos/id/1005/600/600" alt="BTS no Brasil" class="rounded-3xl hover:scale-105 cursor-pointer">
+            </div>
+        </div>
+    </section>
+
+    <!-- COMUNIDADE & NEWSLETTER -->
+    <section id="comunidade" class="max-w-7xl mx-auto px-6 py-20 border-t border-purple-500/20">
+        <div class="rounded-3xl bg-gradient-to-br from-purple-900 to-black p-16 text-center">
+            <h2 class="text-5xl font-bold mb-6">Fique por dentro de todos os eventos da ARMY</h2>
+            <p class="max-w-md mx-auto text-xl mb-10">Receba em primeira mão os ingressos, datas de shows e fan events exclusivos da BTS no Brasil.</p>
+            
+            <div class="max-w-md mx-auto">
+                <div class="flex">
+                    <input id="emailInput" 
+                           type="email" 
+                           placeholder="Seu @armybrasil.com" 
+                           class="flex-1 bg-white text-black px-8 py-6 rounded-l-3xl text-lg focus:outline-none">
+                    <button onclick="inscreverNewsletter()" 
+                            class="px-10 bg-white text-black font-bold text-xl rounded-r-3xl hover:bg-purple-300">
+                        ENVIAR 💜
+                    </button>
+                </div>
+                <p class="text-xs mt-6 opacity-70">Prometemos: só notícias boas e nenhum spam. Só amor pela ARMY!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-purple-900">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-gradient-to-br from-purple-600 to-pink-500 rounded-2xl flex items-center justify-center text-2xl">💜</div>
+                    <h3 class="text-2xl font-bold bts-gradient">ARMY BRASIL EVENTS</h3>
+                </div>
+                <p class="text-purple-300 text-sm">Feito com amor por e para a ARMY brasileira desde 2013</p>
+            </div>
+            <div class="text-sm space-y-3">
+                <p class="font-semibold">Links Rápidos</p>
+                <p class="cursor-pointer hover:text-purple-400">Shows BTS 2026</p>
+                <p class="cursor-pointer hover:text-purple-400">Fan Projects</p>
+                <p class="cursor-pointer hover:text-purple-400">Merch oficial</p>
+            </div>
+            <div class="text-sm space-y-3">
+                <p class="font-semibold">Siga a ARMY Brasil</p>
+                <div class="flex gap-6 text-2xl">
+                    <i onclick="alert('Instagram @armybrasil.events 📸')" class="fa-brands fa-instagram cursor-pointer"></i>
+                    <i onclick="alert('Twitter/X @ARMYBrasilOfc 🐦')" class="fa-brands fa-x-twitter cursor-pointer"></i>
+                    <i onclick="alert('TikTok @armybrasil 💜')" class="fa-brands fa-tiktok cursor-pointer"></i>
+                    <i onclick="alert('Discord da ARMY Brasil')" class="fa-brands fa-discord cursor-pointer"></i>
+                </div>
+            </div>
+            <div class="text-xs text-purple-400">
+                Este site foi criado especialmente para você, Vandiford 💜<br>
+                Todos os direitos reservados à ARMY Brasil • 2026
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script initialization
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        // Fake ticket purchase
+        function comprarIngresso(id) {
+            const messages = [
+                "🎟️ Ingresso garantido! Você é ARMY de verdade! 💜",
+                "🎟️ Bem-vinda ao show mais épico da sua vida!",
+                "🎟️ Confirmação enviada pro seu e-mail. Bora cantar Butter juntos!"
+            ]
+            alert(messages[Math.floor(Math.random() * messages.length)])
+        }
+        
+        // Ver todos os eventos
+        function verEventos() {
+            document.getElementById('eventos').scrollIntoView({ behavior: 'smooth' })
+            alert('📅 Aqui estão todos os eventos da ARMY Brasil! Mais shows serão adicionados em breve!')
+        }
+        
+        // Newsletter
+        function inscreverNewsletter() {
+            const email = document.getElementById('emailInput')
+            if (email && email.value) {
+                alert('✅ Inscrição confirmada! Você agora faz parte da lista VIP da ARMY Brasil 💜\n\nFique ligada nos próximos shows do BTS!')
+                email.value = ''
+            } else {
+                alert('💜 Digite seu e-mail para receber todos os alertas de eventos!')
+            }
+        }
+        
+        // Entrar no fandom
+        function inscreverFandom() {
+            alert('🎉 Bem-vinda à maior família ARMY do Brasil!\n\nVocê agora recebe tudo em primeira mão: ingressos, fan meetings e muito amor 💜')
+        }
+        
+        // Inicialização
+        window.onload = function() {
+            initializeTailwind()
+            console.log('%c💜 Site ARMY Brasil Events criado com amor por Grok!', 'color:#8B00FF; font-size:18px; font-weight:bold')
+            console.log('Copie todo este código e salve como index.html. Abra no navegador e divirta-se!')
+        }
+    </script>
+</body>
+</html>
